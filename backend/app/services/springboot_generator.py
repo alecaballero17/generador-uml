@@ -14,8 +14,8 @@ import os
 import re
 from typing import Optional
 from ..models.uml_model import (
-    UMLDiagram, UMLClass, UMLAttribute, UMLRelationship,
-    RelationshipType, Visibility, UMLOperation
+    UMLDiagram, UMLClass, UMLRelationship,
+    RelationshipType, Visibility
 )
 
 
@@ -835,7 +835,7 @@ public {abstract_kw}class {class_name}{extends_clause}{implements_clause} {{
                 ]
                 return "\n".join(annotations) + f"\n    private List<{related_class}> {field_name} = new ArrayList<>();"
             else:
-                annotations.append(f'    @ManyToOne(fetch = FetchType.LAZY)')
+                annotations.append('    @ManyToOne(fetch = FetchType.LAZY)')
                 annotations.append(f'    @JoinColumn(name = "{to_snake_case(related_class)}_id", nullable = false)')
                 annotations.append(f'    @JsonBackReference("{self._reference_name(rel)}")')
                 return "\n".join(annotations) + f"\n    private {related_class} {field_name};"
@@ -849,7 +849,7 @@ public {abstract_kw}class {class_name}{extends_clause}{implements_clause} {{
                 ]
                 return "\n".join(annotations) + f"\n    private List<{related_class}> {field_name} = new ArrayList<>();"
             else:
-                annotations.append(f'    @ManyToOne(fetch = FetchType.LAZY)')
+                annotations.append('    @ManyToOne(fetch = FetchType.LAZY)')
                 annotations.append(f'    @JoinColumn(name = "{to_snake_case(related_class)}_id")')
                 annotations.append(f'    @JsonBackReference("{self._reference_name(rel)}")')
                 return "\n".join(annotations) + f"\n    private {related_class} {field_name};"
@@ -858,7 +858,7 @@ public {abstract_kw}class {class_name}{extends_clause}{implements_clause} {{
             if not this_many and not other_many:
                 # OneToOne
                 if side == "source":
-                    annotations.append(f'    @OneToOne(fetch = FetchType.LAZY)')
+                    annotations.append('    @OneToOne(fetch = FetchType.LAZY)')
                     annotations.append(f'    @JoinColumn(name = "{to_snake_case(related_class)}_id")')
                     return "\n".join(annotations) + f"\n    private {related_class} {field_name};"
                 else:
@@ -869,7 +869,7 @@ public {abstract_kw}class {class_name}{extends_clause}{implements_clause} {{
                 # ManyToMany
                 if side == "source":
                     join_table = f"{to_snake_case(self.diagram.get_class(rel.source.class_id).name)}_{to_snake_case(related_class)}"
-                    annotations.append(f'    @ManyToMany(fetch = FetchType.LAZY)')
+                    annotations.append('    @ManyToMany(fetch = FetchType.LAZY)')
                     annotations.append(f'    @JoinTable(name = "{join_table}",')
                     annotations.append(f'        joinColumns = @JoinColumn(name = "{to_snake_case(self.diagram.get_class(rel.source.class_id).name)}_id"),')
                     annotations.append(f'        inverseJoinColumns = @JoinColumn(name = "{to_snake_case(related_class)}_id"))')
@@ -888,7 +888,7 @@ public {abstract_kw}class {class_name}{extends_clause}{implements_clause} {{
 
             else:
                 # This side is "many", other side is "one" -> ManyToOne on this side
-                annotations.append(f'    @ManyToOne(fetch = FetchType.LAZY)')
+                annotations.append('    @ManyToOne(fetch = FetchType.LAZY)')
                 annotations.append(f'    @JoinColumn(name = "{to_snake_case(related_class)}_id")')
                 annotations.append(f'    @JsonBackReference("{self._reference_name(rel)}")')
                 return "\n".join(annotations) + f"\n    private {related_class} {field_name};"
@@ -1064,7 +1064,6 @@ public class {class_name}Service {{
     def _generate_update_fields(self, cls: UMLClass) -> str:
         """Generate field-by-field update logic."""
         lines = []
-        var_name = to_camel_case(cls.name)
         for attr in cls.attributes:
             if attr.name.lower() == "id":
                 continue
@@ -1072,7 +1071,7 @@ public class {class_name}Service {{
             setter = f"set{to_pascal_case(attr.name)}"
             lines.append(f"        existing.{setter}(updated{to_pascal_case(cls.name)}.{getter});")
 
-        return "\n".join(lines) if lines else f"        // No hay atributos para actualizar"
+        return "\n".join(lines) if lines else "        // No hay atributos para actualizar"
 
     # ─── Controller ────────────────────────────────────────────────────────
 
@@ -1282,15 +1281,15 @@ logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
 
         db_name = to_snake_case(self.diagram.name).replace(" ", "_")
         lines = [
-            f"-- ============================================================================",
+            "-- ============================================================================",
             f"-- GeneradorUML — Script DDL PostgreSQL para '{self.diagram.name}'",
-            f"-- Generado automáticamente",
-            f"-- ============================================================================",
-            f"",
-            f"-- Descomentar si se ejecuta como superusuario:",
+            "-- Generado automáticamente",
+            "-- ============================================================================",
+            "",
+            "-- Descomentar si se ejecuta como superusuario:",
             f"-- CREATE DATABASE {db_name};",
             f"-- \\c {db_name};",
-            f"",
+            "",
         ]
 
         class_map = {c.id: c for c in self.diagram.classes}

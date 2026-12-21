@@ -31,7 +31,7 @@ except ImportError:
 from ..models.uml_model import (
     UMLDiagram, UMLClass, UMLAttribute, UMLOperation, UMLParameter,
     UMLRelationship, RelationshipEnd, Position, Size,
-    Visibility, RelationshipType, Multiplicity
+    Visibility, RelationshipType
 )
 
 
@@ -122,9 +122,9 @@ class PhotoInterpreter:
         try:
             h, w = img.shape[:2]
             center = (w // 2, h // 2)
-            M = cv2.getRotationMatrix2D(center, angle, 1.0)
+            matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
             deskewed = cv2.warpAffine(
-                img, M, (w, h),
+                img, matrix, (w, h),
                 flags=cv2.INTER_CUBIC,
                 borderMode=cv2.BORDER_REPLICATE
             )
@@ -629,7 +629,7 @@ class PhotoInterpreter:
                 if src_marker == 'hollow_triangle' and self._is_dashed_line(binary, dst_pt, src_pt):
                     rel_type = RelationshipType.REALIZATION
                     self.review_notes.append(
-                        f"Triángulo hueco con línea discontinua: interpretado como REALIZACIÓN (implementa interfaz)."
+                        "Triángulo hueco con línea discontinua: interpretado como REALIZACIÓN (implementa interfaz)."
                     )
                 else:
                     rel_type = RelationshipType.GENERALIZATION

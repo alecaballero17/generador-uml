@@ -98,7 +98,7 @@ class GeminiAssistant:
             for r in current_diagram.get("relationships", []):
                 source, target = r.get("source", {}), r.get("target", {})
                 rels_info.append(f"{names.get(source.get('classId'), '?')} [{source.get('multiplicity', '')}] -> {names.get(target.get('classId'), '?')} [{target.get('multiplicity', '')}] ({r.get('type')})")
-            diagram_summary = f"\n\nESTADO ACTUAL DEL DIAGRAMA:\nClases existentes:\n" + "\n".join(classes_info or ["(Ninguna clase creada todavía)"])
+            diagram_summary = "\n\nESTADO ACTUAL DEL DIAGRAMA:\nClases existentes:\n" + "\n".join(classes_info or ["(Ninguna clase creada todavía)"])
             if rels_info:
                 diagram_summary += "\nRelaciones existentes:\n" + "\n".join(rels_info)
 

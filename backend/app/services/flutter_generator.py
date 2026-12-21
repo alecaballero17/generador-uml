@@ -22,10 +22,9 @@ import os
 import json
 from pathlib import Path
 import re
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Optional
 from ..models.uml_model import (
-    UMLDiagram, UMLClass, UMLAttribute, UMLOperation, UMLRelationship,
-    RelationshipType, Multiplicity, Visibility
+    UMLDiagram, UMLClass, UMLAttribute, RelationshipType, Visibility
 )
 
 

@@ -10,8 +10,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 from .uml_model import (
-    UMLDiagram, UMLClass, UMLRelationship, UMLAttribute, UMLOperation,
-    RelationshipType, Visibility
+    UMLDiagram, UMLClass, RelationshipType
 )
 
 
@@ -333,7 +332,7 @@ class UMLValidator:
             if (rel.source.class_id == rel.target.class_id and
                     rel.type in (RelationshipType.GENERALIZATION, RelationshipType.REALIZATION)):
                 self.result.add_error(
-                    f"Una clase no puede heredar de sí misma.",
+                    "Una clase no puede heredar de sí misma.",
                     element_id=rel.id,
                     rule="relationship.self.inheritance"
                 )

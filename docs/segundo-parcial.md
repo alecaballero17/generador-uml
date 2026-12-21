@@ -30,13 +30,13 @@ Se utiliza el modelo de once factores de McCall como marco operativo, dado que l
 | Integridad | Probar permisos administrador/editor/lector, referencias inválidas y rutas seguras. Se configuraron secretos exclusivos del servidor. | Auditoría de seguridad integral. |
 | Facilidad de uso | Manual, mensajes de estado, revisión del OCR, propuestas con confirmación y sugerencia local de acción. Se recorrió el CRUD físico. | Evaluación con usuarios independientes. |
 | Mantenibilidad | Separar metamodelo, validación, adaptadores, generadores y servicios. Reproducir defecto de APK antigua y verificar corrección. | Revisar deuda técnica y complejidad de módulos extensos. |
-| Flexibilidad | Generar desde modelos de ventas, cursos y otros ejemplos. Los campos se obtienen del modelo. | Más combinaciones de relaciones y operaciones. |
-| Facilidad de prueba | Ejecutar pytest y suites Node; conservar conjunto reservado del clasificador y colección Postman. | Medición sistemática de cobertura de código. |
+| Flexibilidad | Generar desde modelos de ventas, cursos y veterinaria; los tres ZIP públicos son íntegros (76, 46 y 76 archivos respectivamente). Los campos se obtienen del modelo. | Más combinaciones de relaciones y operaciones. |
+| Facilidad de prueba | Ejecutar pytest y suites Node, medir cobertura del backend y conservar conjunto reservado del clasificador y colección Postman. Cobertura combinada de líneas y ramas: 71,9 %. | Ampliar casos de las rutas menos cubiertas y medir otros lenguajes. |
 | Portabilidad | Ejecutar HTML/JS en navegador, FastAPI local y Docker público; instalar Android físico. | Otros equipos y versiones de Android. |
 | Reutilización | Reutilizar metamodelo, adaptadores, componentes de terceros y plantillas de código. Entrenar clasificador sin nuevas dependencias. | Medición del costo de reutilización. |
 | Interoperabilidad | Recorrido real XMI con Enterprise Architect y clase de asociación; pruebas MDJ y JSON. | Repetir StarUML en escritorio para su alcance soportado. |
 
-Las actividades anteriores aportan evidencias verificables. Diez respuestas HTTP de salud describen una muestra de latencia, no un ensayo de carga ni de disponibilidad a largo plazo. Los porcentajes de aprobación de pruebas tampoco certifican todo el producto.
+Las actividades anteriores aportan evidencias verificables. Diez respuestas HTTP de salud describen una muestra de latencia. Se añadió una prueba de validación concurrente del mismo modelo: 30 solicitudes locales con cinco trabajadores, todas exitosas, latencia mediana de 10,39 ms y máxima de 28,99 ms; 15 solicitudes públicas con tres trabajadores, todas exitosas, mediana de 240,34 ms y máxima de 830,27 ms. El proceso local del editor ocupaba 66,42 MiB de memoria de trabajo al medirlo después. La cobertura automatizada posterior a la limpieza de código fue de 3.440 de 4.548 líneas ejecutables y 1.100 de 1.766 ramas. Se ejecutó con Coverage.py, utilizando `coverage run --branch --source=backend/app -m pytest -q`. Estas muestras no representan una certificación de carga, seguridad ni disponibilidad a largo plazo.
 
 ## 3. Inteligencia artificial y dataset
 
@@ -59,7 +59,7 @@ Reproducción: ejecutar `node scripts/train-intent.cjs` desde la raíz. El entre
 
 ## 4. Estándar de codificación y revisión
 
-El estándar aplicable al código propio se establece en el anexo `docs/estandar-codificacion.md`. Se distingue el código del generador, las bibliotecas de terceros y las aplicaciones que produce. El control de sintaxis ejecutado sobre 21 archivos Python de backend y 14 archivos JavaScript de frontend no registró errores. Gradle compiló la aplicación informativa y se instaló físicamente. Las 144 pruebas Python y 25 suites JavaScript aportan verificación de comportamiento.
+El estándar aplicable al código propio se establece en el anexo `docs/estandar-codificacion.md`. Se distingue el código del generador, las bibliotecas de terceros y las aplicaciones que produce. El control de sintaxis ejecutado sobre 21 archivos Python de backend y 14 archivos JavaScript de frontend no registró errores. Ruff, con las reglas E9 y F, tampoco registró hallazgos tras corregir las importaciones y variables innecesarias. Se verificaron 216 identificadores HTML del editor y 36 del seguimiento, todos únicos. Gradle compiló la aplicación informativa y se instaló físicamente. Las 144 pruebas Python y 25 suites JavaScript aportan verificación de comportamiento.
 
 La conformidad de sintaxis es del 100 % para los archivos inspeccionados. La conformidad integral de nombres, legibilidad, arquitectura y seguridad requiere revisión adicional de cada módulo. No se atribuye un porcentaje global de estilo a partir de una prueba sintáctica.
 

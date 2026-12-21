@@ -204,7 +204,8 @@ async def team_history(room: str, request: Request, after: int = 0):
 async def push_key(room: str, request: Request):
     room_access(room, request)
     try:
-        import pywebpush
+        import importlib
+        importlib.import_module('pywebpush')
         return {'publicKey':push.public_key()}
     except ImportError:
         raise HTTPException(503, 'Instala las dependencias del servidor para activar push')

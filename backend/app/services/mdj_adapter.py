@@ -7,13 +7,12 @@ Preserva posiciones visuales para roundtrip.
 
 from __future__ import annotations
 import json
-import uuid
 from typing import Optional
 
 from ..models.uml_model import (
     UMLDiagram, UMLClass, UMLAttribute, UMLOperation, UMLParameter,
     UMLRelationship, RelationshipEnd, Position, Size,
-    Visibility, RelationshipType
+    RelationshipType
 )
 
 

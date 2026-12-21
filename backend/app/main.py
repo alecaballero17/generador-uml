@@ -8,7 +8,6 @@ from __future__ import annotations
 import os
 import json
 import re
-import shutil
 import tempfile
 import zipfile
 from datetime import datetime
@@ -16,16 +15,14 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import unquote
 
-from fastapi import FastAPI, HTTPException, UploadFile, File, WebSocket, WebSocketDisconnect, Request
+from fastapi import FastAPI, HTTPException, UploadFile, File, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .models.uml_model import (
-    UMLDiagram, UMLClass, UMLAttribute, UMLOperation, UMLParameter,
-    UMLRelationship, RelationshipEnd, Position, Size,
-    Visibility, RelationshipType
+    UMLDiagram
 )
 from .models.uml_validator import UMLValidator
 from .services.springboot_generator import SpringBootGenerator

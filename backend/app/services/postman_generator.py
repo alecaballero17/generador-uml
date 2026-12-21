@@ -8,10 +8,10 @@ variables de entorno, ejemplos de body, y tests básicos.
 from __future__ import annotations
 import json
 import uuid
-from ..models.uml_model import UMLDiagram, UMLClass, UMLAttribute
+from ..models.uml_model import UMLDiagram, UMLClass
 from .rest_contract import relation_specs, attributes
 from .springboot_generator import SpringBootGenerator
-from .springboot_generator import to_pascal_case, to_camel_case, to_snake_case, pluralize, get_java_type
+from .springboot_generator import to_pascal_case, to_camel_case, to_snake_case, pluralize
 
 
 def _generate_sample_value(attr_type: str, attr_name: str) -> object:

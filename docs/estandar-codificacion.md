@@ -19,8 +19,11 @@ Revisión del 21 de diciembre de 2026. Aplica a los fuentes propios del backend 
 
 - Python: 21 archivos de backend analizados con `ast.parse`, cero errores.
 - JavaScript: 14 archivos propios analizados con `node --check`, cero errores.
+- Python: revisión estática con `ruff check --isolated --select E9,F backend/app`, cero hallazgos tras corregir 47 avisos. En la revisión adicional de nombres quedaron seis excepciones justificadas: cinco campos camelCase del contrato JSON público y la excepción existente `MergeConflict`.
+- HTML: 216 identificadores del editor y 36 del seguimiento revisados, ninguno duplicado.
 - Regresión vigente: 144 pruebas Python y 25 suites JavaScript aprobadas.
+- Cobertura combinada de líneas y ramas del backend: 71,9 % (3.440/4.548 líneas y 1.100/1.766 ramas cubiertas). Se mide mediante Coverage.py con la opción `--branch`.
 - Aplicación Android informativa: `assembleDebug` exitoso e instalación física comprobada el 21 de diciembre.
 - Generación Spring Boot/Flutter: compilación histórica conservada y CRUD físico actualizado comprobado.
 
-El control sintáctico y las pruebas se ejecutaron sobre los archivos disponibles. No se ha ejecutado una auditoría exhaustiva de estilo de todos los lenguajes ni una medición total de cobertura. Las convenciones se aplican al mantenimiento actual y dejan identificadas las revisiones manuales restantes.
+El control sintáctico y las reglas estáticas indicadas se ejecutaron sobre los archivos disponibles. La cobertura corresponde a la suite Python del backend. Las convenciones de legibilidad y arquitectura requieren revisión humana y se aplican al mantenimiento actual, con excepciones de compatibilidad registradas.

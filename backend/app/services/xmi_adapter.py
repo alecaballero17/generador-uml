@@ -867,7 +867,7 @@ class XMIAdapter:
                              navigable=end_id in nav_ids if nav_ids is not None else False))
 
         if len(ends) < 2:
-            self.warnings.append(f"Asociación con menos de 2 extremos, omitida.")
+            self.warnings.append("Asociación con menos de 2 extremos, omitida.")
             return None
 
         # Determine relationship type
@@ -920,7 +920,7 @@ class XMIAdapter:
         source = xmi_to_class.get(client_id)
         target = xmi_to_class.get(supplier_id)
         if not source or not target:
-            self.warnings.append(f"Relación dirigida referencia clases no encontradas.")
+            self.warnings.append("Relación dirigida referencia clases no encontradas.")
             return None
 
         rel = UMLRelationship()
