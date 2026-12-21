@@ -28,6 +28,23 @@ def test_build_rejects_cross_origin_and_invalid_package(monkeypatch):
     assert client.get('/api/builds/not-a-job').status_code == 404
 
 
+def test_saved_build_compares_original_diagram(monkeypatch, tmp_path):
+    monkeypatch.setenv('UML_LOCAL_BUILD', '1')
+    pipeline = BuildPipeline(tmp_path)
+    monkeypatch.setattr('app.main.build_pipeline', pipeline)
+    job = 'a' * 32
+    directory = pipeline.directory(job)
+    directory.mkdir()
+    diagram = UMLDiagram.from_dict(sales()).to_dict()
+    (directory / 'diagrama.json').write_text(json.dumps(diagram), encoding='utf-8')
+    client = TestClient(app, base_url='http://localhost')
+    endpoint = f'/api/builds/{job}/compare'
+    assert client.post(endpoint, json=diagram).json()['matches'] is True
+    diagram['classes'][0]['attributes'][0]['name'] = 'modificado'
+    assert client.post(endpoint, json=diagram).json()['matches'] is False
+    assert client.post('/api/builds/not-a-job/compare', json=diagram).status_code == 404
+
+
 def test_failure_releases_queue_and_keeps_evidence(tmp_path, monkeypatch):
     pipeline = BuildPipeline(tmp_path)
     monkeypatch.setattr('app.services.build_pipeline.shutil.which', lambda tool: tool)

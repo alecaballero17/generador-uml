@@ -14,11 +14,13 @@ vm.runInContext(source.slice(source.indexOf('let apkPollTimer;'),source.indexOf(
  assert.equal(storage.get('uml-active-build'),id,'Conserva la compilacion si se pierde la conexion');
  assert.equal(context.$('#btnBuildApk').disabled,true,'No permite duplicar un trabajo de estado desconocido');
  assert.equal(typeof retry,'function');
- context.umlApiFetch=async()=>({ok:true,json:async()=>({state:'succeeded',stage:'Completado',message:'OK'})});
+ context.state={model:{toJSON:()=>({classes:[]})}};
+ context.umlApiFetch=async(path)=>({ok:true,json:async()=>path.endsWith('/compare') ? ({matches:false,name:'Ventas'}) : ({state:'succeeded',stage:'Completado',message:'OK'})});
  await retry();
  assert.equal(context.$('#apkBuildProgress').value,6);
  assert.equal(context.$('#btnBuildApk').disabled,false);
  assert.equal(storage.get('uml-last-build'),id,'Permite recuperar la entrega terminada');
+ assert.match(context.$('#apkBuildTitle').textContent,/diagrama anterior/);
  const links=context.$('#apkBuildDownloads').children;
  assert.equal(links.length,2); assert(links[0].href.includes(id));
  links[0].click();

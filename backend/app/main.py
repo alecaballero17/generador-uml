@@ -201,6 +201,21 @@ def build_artifact(job_id: str, kind: str, request: Request):
     except (ValueError, FileNotFoundError) as exc:
         raise HTTPException(404, 'Compilación no encontrada') from exc
 
+@app.post('/api/builds/{job_id}/compare')
+def compare_build_diagram(job_id: str, data: DiagramData, request: Request):
+    require_local_build(request)
+    try:
+        source = build_pipeline.directory(job_id) / 'diagrama.json'
+        compiled = UMLDiagram.from_dict(json.loads(source.read_text(encoding='utf-8'))).to_dict()
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(404, 'Diagrama de la compilación no disponible') from exc
+    current = UMLDiagram.from_dict(data.model_dump()).to_dict()
+    for diagram in (compiled, current):
+        diagram.pop('createdAt', None)
+        diagram.pop('updatedAt', None)
+    return {'matches': compiled == current, 'name': compiled['name']}
+
+
 @app.post("/api/generate")
 async def generate_code(request: GenerationRequest):
     """Generate Spring Boot + Flutter code from a UML diagram."""

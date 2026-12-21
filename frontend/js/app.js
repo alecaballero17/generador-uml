@@ -1308,6 +1308,27 @@ async function watchApkBuild(id) {
         if (job.state === 'succeeded') {
             const downloads = $('#apkBuildDownloads');
             downloads.replaceChildren();
+            // A recovered build may belong to an earlier revision or another project.
+            $('#apkBuildStatus').textContent = 'Comprobando el diagrama de la APK guardada…';
+            try {
+                const comparison = await umlApiFetch(`/api/builds/${id}/compare`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(state.model.toJSON()),
+                });
+                if (!comparison.ok) throw new Error('Comparación no disponible');
+                const result = await comparison.json();
+                if (result.matches) {
+                    $('#apkBuildStatus').textContent = `Backend y APK compilados para el diagrama actual: ${result.name}.`;
+                } else {
+                    $('#apkBuildTitle').textContent = 'APK de un diagrama anterior';
+                    $('#apkBuildStatus').textContent = `La APK guardada corresponde a «${result.name}» y difiere del diagrama actual.`;
+                    $('#apkBuildHint').textContent = 'Genera y compila otra APK para incluir el modelo actual. Los archivos anteriores siguen disponibles.';
+                }
+            } catch (_) {
+                $('#apkBuildTitle').textContent = 'APK guardada';
+                $('#apkBuildStatus').textContent = 'No se pudo confirmar si corresponde al diagrama actual.';
+                $('#apkBuildHint').textContent = 'Genera una nueva APK si necesitas asegurar que incluya los cambios actuales.';
+            }
             for (const [kind, label] of [['apk', 'Descargar APK'], ['zip', 'Descargar entrega y código']]) {
                 const link = document.createElement('a');
                 link.href = `/api/builds/${id}/artifact/${kind}`;
