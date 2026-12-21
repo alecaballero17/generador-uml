@@ -1,0 +1,189 @@
+{
+  "trainingExamples": 90,
+  "testExamples": 30,
+  "correct": 28,
+  "abstained": 2,
+  "accuracy": 0.9333333333333333,
+  "rows": [
+    {
+      "text": "Comprueba si la asociación de Cliente es válida",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.9757894458652474
+    },
+    {
+      "text": "Qué significa el rombo en este diagrama",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.89403740496768
+    },
+    {
+      "text": "Explica por qué usamos Detalle",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.9119839449191832
+    },
+    {
+      "text": "Revisa la consistencia del modelo de ventas",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.9377225664998627
+    },
+    {
+      "text": "Cuál debería ser el tipo del atributo comisión",
+      "expected": "consulta",
+      "predicted": "sin_sugerencia",
+      "confidence": null
+    },
+    {
+      "text": "Puedes detectar errores de multiplicidad",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.8752907890271545
+    },
+    {
+      "text": "Cómo se representa una interfaz",
+      "expected": "consulta",
+      "predicted": "sin_sugerencia",
+      "confidence": null
+    },
+    {
+      "text": "Necesito entender esta relación",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.7595340081402673
+    },
+    {
+      "text": "Analiza si los atributos están completos",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.9380606347244428
+    },
+    {
+      "text": "Por qué esta clase tiene una operación",
+      "expected": "consulta",
+      "predicted": "consulta",
+      "confidence": 0.9122789706623984
+    },
+    {
+      "text": "Agrega descuento de tipo Double a Venta",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9750362676233363
+    },
+    {
+      "text": "Renombra Producto a Articulo",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.8304980128171896
+    },
+    {
+      "text": "Crea una clase Proveedor con nombre",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9952229092220479
+    },
+    {
+      "text": "Borra el atributo dirección de Cliente",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9424458581913763
+    },
+    {
+      "text": "Añade una operación validar",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9506530745259705
+    },
+    {
+      "text": "Cambia la asociación a composición",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9041116349829872
+    },
+    {
+      "text": "Incorpora una clase de asociación",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9772682021559252
+    },
+    {
+      "text": "Elimina la relación con Sucursal",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9026942471893116
+    },
+    {
+      "text": "Actualiza la multiplicidad a cero o muchos",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9338807108452247
+    },
+    {
+      "text": "Propón agregar un campo de observaciones",
+      "expected": "cambio",
+      "predicted": "cambio",
+      "confidence": 0.9346073051389079
+    },
+    {
+      "text": "Buenas noches equipo",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.820573032811379
+    },
+    {
+      "text": "Confirmo que terminé el informe",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.9021292275947196
+    },
+    {
+      "text": "Nos vemos mañana para la presentación",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.8694226055950838
+    },
+    {
+      "text": "Gracias compañeros ya recibí el archivo",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.995232626701592
+    },
+    {
+      "text": "La documentación está guardada",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.7746713708975825
+    },
+    {
+      "text": "Les aviso que el proyecto funciona",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.8905416548388297
+    },
+    {
+      "text": "Estoy preparando mi parte",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.9564859768772599
+    },
+    {
+      "text": "Quedamos para reunirnos esta tarde",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.9442519349742571
+    },
+    {
+      "text": "Ya está lista la entrega",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.9654491773278466
+    },
+    {
+      "text": "El equipo puede continuar mañana",
+      "expected": "mensaje",
+      "predicted": "mensaje",
+      "confidence": 0.9110306782177826
+    }
+  ]
+}

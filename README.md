@@ -13,6 +13,7 @@ El primer ciclo académico establece el editor y la transformación del modelo. 
 - **Clase de asociación**: Venta y Producto muchos a muchos, con Detalle unido a la asociación mediante línea discontinua.
 - Colaboración por WebSockets, permisos, revisiones, resolución de conflictos, conversación y acuerdos del equipo.
 - Asistencia por texto/voz e IA; las propuestas del equipo requieren aplicación explícita. Gemini necesita conexión y configuración.
+- Clasificador de intención local en Equipo e IA, entrenado con mensajes etiquetados para sugerir consulta, propuesta de cambio o mensaje al equipo.
 - Intercambio JSON, XMI 2.1 y MDJ; exportación SVG, PNG, PlantUML y Mermaid, dentro del alcance de cada formato.
 - Generación de backend REST Spring Boot/JPA, cliente Flutter y colección Postman.
 - **Compilación local de APK**, con seis etapas, errores visibles y descargas reales.
@@ -116,6 +117,14 @@ MDJ funciona para el alcance admitido, pero **se rechaza exportar clases de asoc
 | Aceptación pública restante | Colaboración completa entre dos sesiones, seguimiento/push Android del proyecto público y repetición del flujo de generación publicado pendientes. El backend de negocio no está desplegado como servicio público independiente. |
 
 Las pruebas locales no sustituyen la aceptación en Render. No se presentan pruebas pendientes como aprobadas.
+
+### Revisión del 21 de diciembre de 2026
+
+- 143 pruebas Python y 25 suites JavaScript aprobadas.
+- CRUD de Vendedor comprobado en Android con la APK del simulacro y backend generado local. La validación comprueba que la APK corresponde al modelo guardado.
+- Seguimiento en vivo y notificación FCM en segundo plano, incluyendo apertura del proyecto desde el aviso, verificados en Render después de configurar Firebase.
+- Clasificador local: 90 ejemplos de entrenamiento y 30 de prueba reservada; 28 aciertos, dos abstenciones (93,33 % de exactitud en esa muestra). Entrenamiento reproducible con `node scripts/train-intent.cjs`.
+- [Matriz de los cinco criterios del segundo parcial](docs/segundo-parcial.md) y [estándar de codificación](docs/estandar-codificacion.md), con actividades, evidencia y alcance pendiente.
 
 ## Estructura y documentación
 

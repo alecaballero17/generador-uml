@@ -1,4 +1,4 @@
-const SHELL='uml-shell-v23';
+const SHELL='uml-shell-v24';
 const FILES=[
     '/',
     '/index.html',
@@ -18,6 +18,8 @@ const FILES=[
     '/js/local-ai.js',
     '/js/conversational-assistant.js',
     '/js/team-chat.js',
+    '/js/intent-model.js',
+    '/js/intent-classifier.js',
     '/js/voice-worker.js',
     '/manifest.webmanifest'
 ];

@@ -1,0 +1,25 @@
+{
+  "description": "Mensajes sintéticos en español anotados por intención para el chat de GeneradorUML. Conjuntos separados antes del entrenamiento.",
+  "train": {
+    "consulta": [
+      "Revisa si las relaciones son correctas", "Explica para qué sirve una asociación", "Qué multiplicidad debería tener Venta", "Cómo funciona la herencia en UML", "Puedes verificar el diagrama", "Analiza los errores de este modelo", "Por qué Cliente está relacionado con Venta", "Cuál es la diferencia entre agregación y composición", "Dime si faltan atributos", "Ayúdame a entender estas clases", "Valida esta relación", "Qué significa la clase de asociación", "Comprueba si el diseño es coherente", "Necesito una explicación del modelo", "Puedes revisar el uso de interfaces", "Qué tipo de dato conviene para teléfono", "Cómo se interpreta el extremo de la asociación", "Hay algún problema con mis relaciones", "Explica las multiplicidades del ejemplo", "Qué errores detectas en el diagrama", "Evalúa la estructura de las entidades", "Revisa el diseño y recomienda mejoras", "Cuántas clases tiene el modelo", "Puedes explicar la generación del backend", "Cuál sería la mejor relación entre las clases", "Me puedes orientar sobre los atributos", "Comprueba si el modelo es válido", "Por qué no puedo relacionar estas clases", "Qué restricciones tiene esta operación", "Analiza la consistencia de la clase Detalle"
+    ],
+    "cambio": [
+      "Agrega el atributo nombre a Cliente", "Crea una clase Factura", "Elimina el atributo correo", "Renombra la clase Usuario a Persona", "Relaciona Producto con Venta", "Añade una operación calcularTotal", "Cambia la multiplicidad a uno a muchos", "Quita la relación entre las clases", "Incorpora el campo precio de tipo Double", "Modifica el tipo de fecha", "Agregale una clase Detalle", "Genera una propuesta para agregar Producto", "Propón nuevos atributos a Vendedor", "Elimina la clase temporal", "Actualiza el nombre del atributo", "Añade una asociación entre Cliente y Venta", "Crea una interfaz Exportable", "Convierte la clase Figura en abstracta", "Reemplaza la clase antigua", "Corrige la multiplicidad de la relación", "Agrega observaciones de tipo String", "Añade una relación de composición", "Borra la operación registrar", "Cambia el nombre de la clase", "Propón una nueva clase Sucursal", "Incorpora los atributos cantidad y precio", "Crea tres clases para el dominio", "Quita el atributo código", "Actualiza el modelo con una asociación", "Modifica la clase de asociación"
+    ],
+    "mensaje": [
+      "Hola equipo buen día", "Ya terminé mi parte", "Nos reunimos mañana", "Estoy revisando el diagrama", "El archivo está listo compañeros", "Gracias por la ayuda", "Aviso que ya subí mi avance", "Vamos a trabajar esta tarde", "Me toca hacer la documentación", "Confirmo la reunión de hoy", "Les comparto el progreso del proyecto", "Estamos de acuerdo con la propuesta", "La entrega es mañana compañeros", "Ya está listo el informe", "Esperen un momento equipo", "Voy a preparar la presentación", "El backend está funcionando", "La reunión será a las ocho", "Buenas tardes a todos", "Quedamos en revisar la entrega", "Mi parte está disponible", "Mañana seguimos trabajando juntos", "Les aviso cuando termine", "Ya hice las correcciones acordadas", "Podemos reunirnos en la tarde", "Estoy trabajando desde casa", "El documento quedó guardado", "Gracias equipo por el avance", "Confirmo que recibí el archivo", "El proyecto está listo para presentar"
+    ]
+  },
+  "test": {
+    "consulta": [
+      "Comprueba si la asociación de Cliente es válida", "Qué significa el rombo en este diagrama", "Explica por qué usamos Detalle", "Revisa la consistencia del modelo de ventas", "Cuál debería ser el tipo del atributo comisión", "Puedes detectar errores de multiplicidad", "Cómo se representa una interfaz", "Necesito entender esta relación", "Analiza si los atributos están completos", "Por qué esta clase tiene una operación"
+    ],
+    "cambio": [
+      "Agrega descuento de tipo Double a Venta", "Renombra Producto a Articulo", "Crea una clase Proveedor con nombre", "Borra el atributo dirección de Cliente", "Añade una operación validar", "Cambia la asociación a composición", "Incorpora una clase de asociación", "Elimina la relación con Sucursal", "Actualiza la multiplicidad a cero o muchos", "Propón agregar un campo de observaciones"
+    ],
+    "mensaje": [
+      "Buenas noches equipo", "Confirmo que terminé el informe", "Nos vemos mañana para la presentación", "Gracias compañeros ya recibí el archivo", "La documentación está guardada", "Les aviso que el proyecto funciona", "Estoy preparando mi parte", "Quedamos para reunirnos esta tarde", "Ya está lista la entrega", "El equipo puede continuar mañana"
+    ]
+  }
+}

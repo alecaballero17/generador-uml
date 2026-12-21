@@ -868,6 +868,7 @@
         <div class="team-composer">
             <label for="teamMessage">¿En qué te ayudamos?</label>
             <textarea id="teamMessage" maxlength="4000" rows="3" placeholder="Escribí una consulta sobre el diagrama o un mensaje para tu equipo…"></textarea>
+            <p id="teamIntentSuggestion" class="team-help" aria-live="polite" hidden></p>
             <div class="team-actions"><button id="teamAsk" class="btn-primary">✦ Enviar consulta a la IA</button><button id="teamPropose" class="btn-secondary">Proponer cambios con IA</button><button id="teamSend" class="btn-secondary">Enviar mensaje al equipo</button></div>
             <p class="team-help">Consultar pide una explicación. Las propuestas modifican el diagrama solo cuando pulsás Aplicar.</p>
             <div class="team-extras"><button id="teamDecision" class="btn-secondary">Guardar mensaje como acuerdo</button><label><input id="teamAudio" type="checkbox">Leer respuestas en voz alta</label></div>
@@ -884,7 +885,9 @@
     <script src="js/mobile.js?v=20261108association-class"></script>
     <script src="js/association-classes.js?v=20261108association-class"></script>
     <script src="js/conversational-assistant.js?v=20260920markers"></script>
-    <script src="js/team-chat.js?v=20261107localtime"></script>
+    <script src="js/intent-model.js?v=20261221"></script>
+    <script src="js/intent-classifier.js?v=20261221"></script>
+    <script src="js/team-chat.js?v=20261221intent"></script>
     <script src="js/drive-backup.js?v=20261110drive-retry"></script>
 </body>
 </html>

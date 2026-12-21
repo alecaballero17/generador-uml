@@ -130,7 +130,10 @@
                 body:JSON.stringify({actor,message,askAI,proposeChanges,decision})});
             const data = await response.json();
             if (!response.ok) throw new Error(data.detail || 'No se pudo enviar');
-            if (byId('teamMessage').value.trim() === message) byId('teamMessage').value = '';
+            if (byId('teamMessage').value.trim() === message) {
+                byId('teamMessage').value = '';
+                updateIntentSuggestion();
+            }
             byId('teamStatus').textContent = 'Guardado en el historial del equipo.';
             await load();
         } catch(error) { byId('teamStatus').textContent = error.message; }
@@ -142,10 +145,27 @@
     byId('teamAsk').onclick = () => send(true);
     byId('teamPropose').onclick = () => send(true, true);
     byId('teamDecision').onclick = () => send(false, false, true);
-    byId('teamMessage').oninput = () => byId('teamMessage').setCustomValidity('');
+    function updateIntentSuggestion() {
+        const suggestion = byId('teamIntentSuggestion');
+        if (!suggestion) return;
+        const text = byId('teamMessage').value.trim();
+        const result = window.UMLIntentClassifier?.classify(text, window.UMLIntentModel);
+        const instructions = {
+            consulta: 'Enviar consulta a la IA',
+            cambio: 'Proponer cambios con IA',
+            mensaje: 'Enviar mensaje al equipo',
+        };
+        suggestion.hidden = !result;
+        suggestion.textContent = result ? `Sugerencia de IA local: ${instructions[result.label]}. Tú eliges la acción.` : '';
+    }
+    byId('teamMessage').oninput = () => {
+        byId('teamMessage').setCustomValidity('');
+        updateIntentSuggestion();
+    };
     window.TeamAssistant = {
         request(text) {
             byId('teamMessage').value = text;
+            updateIntentSuggestion();
             if (!byId('teamChatDialog').open) byId('teamChatDialog').showModal();
             load();
             byId('teamStatus').textContent = 'Elige Consultar IA o Solicitar cambios: tu intervención será visible para el equipo.';
