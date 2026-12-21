@@ -227,76 +227,24 @@ class FlutterGenerator:
 
         return files
 
-    def generate_to_disk(self, output_dir: str) -> List[str]:
+    def generate_to_disk(self, output_dir: str, *, require_platforms: bool = True) -> List[str]:
         """Escribe todos los archivos generados a disco y devuelve la lista de rutas absolutas."""
-        import subprocess, shutil
-        from pathlib import Path
-        flutter = shutil.which("flutter") or shutil.which("flutter.bat")
-        if not flutter:
-            raise RuntimeError("Flutter SDK no disponible: se necesita para entregar proyectos web/Android/iOS completos")
-        Path(output_dir).mkdir(parents=True, exist_ok=True)
-        scaffold = subprocess.run([flutter, "create", "--no-pub", "--platforms=web,android,ios", "--org", self.package_name, "--project-name", self.app_name, str(Path(output_dir).resolve())], capture_output=True, text=True, errors="replace", timeout=180)
-        if scaffold.returncode:
-            raise RuntimeError("No se pudo preparar Flutter: " + scaffold.stderr[-1000:])
+        import shutil
+        from .flutter_scaffold import prepare_platforms
 
-        # Flutter 3.19 scaffolds Gradle 7 / Android Gradle Plugin 7 projects.
-        # Those versions cannot run with the Java 21 runtime bundled by current
-        # Android Studio installations, preventing a generated app from being
-        # compiled into an APK.  Upgrade the Android build tooling after the
-        # scaffold is created so the generated project builds on current SDKs.
-        settings = Path(output_dir) / "android/settings.gradle"
-        if settings.exists():
-            settings_text = settings.read_text(encoding="utf-8")
-            settings_text = settings_text.replace(
-                'id "com.android.application" version "7.3.0" apply false',
-                'id "com.android.application" version "8.4.2" apply false',
-            ).replace(
-                'id "org.jetbrains.kotlin.android" version "1.7.10" apply false',
-                'id "org.jetbrains.kotlin.android" version "1.9.24" apply false',
-            )
-            settings.write_text(settings_text, encoding="utf-8")
-
-        wrapper = Path(output_dir) / "android/gradle/wrapper/gradle-wrapper.properties"
-        if wrapper.exists():
-            wrapper_text = wrapper.read_text(encoding="utf-8")
-            wrapper_text = wrapper_text.replace(
-                "gradle-7.6.3-all.zip", "gradle-8.6-all.zip"
-            )
-            wrapper.write_text(wrapper_text, encoding="utf-8")
-
-        # Pin Android API 21 and the NDK requested
-        # by current Flutter plugins as well, so the generated APK has a
-        # reproducible Android toolchain configuration.
-        app_gradle = Path(output_dir) / "android/app/build.gradle"
-        if app_gradle.exists():
-            app_gradle_text = app_gradle.read_text(encoding="utf-8")
-            app_gradle_text = app_gradle_text.replace(
-                "ndkVersion flutter.ndkVersion",
-                'ndkVersion "26.1.10909125"',
-            ).replace(
-                "minSdkVersion flutter.minSdkVersion",
-                "minSdkVersion 21",
-            )
-            app_gradle.write_text(app_gradle_text, encoding="utf-8")
-
-        manifest = Path(output_dir) / "android/app/src/main/AndroidManifest.xml"
-        if manifest.exists():
-            text = manifest.read_text(encoding="utf-8")
-            text = re.sub(r'\s*<uses-permission android:name="android.permission.RECORD_AUDIO"\s*/>', '', text)
-            if 'android.permission.INTERNET' not in text:
-                text = text.replace('    <application', '    <uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
-            if 'android:usesCleartextTraffic' not in text:
-                text = text.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
-            manifest.write_text(text, encoding="utf-8")
-        import plistlib
-        info = Path(output_dir) / "ios/Runner/Info.plist"
-        if info.exists():
-            data = plistlib.loads(info.read_bytes())
-            data.pop('NSMicrophoneUsageDescription', None)
-            data.pop('NSSpeechRecognitionUsageDescription', None)
-            data.update(NSAppTransportSecurity={"NSAllowsLocalNetworking": True})
-            info.write_bytes(plistlib.dumps(data))
+        flutter_available = bool(shutil.which("flutter") or shutil.which("flutter.bat"))
+        if require_platforms or flutter_available:
+            prepare_platforms(output_dir, self.package_name, self.app_name)
         generated_files = self.generate_all()
+        if not flutter_available:
+            generated_files["prepare_platforms.py"] = Path(__file__).with_name("flutter_scaffold.py").read_text(encoding="utf-8")
+            generated_files["README.md"] += (
+                "\n## Preparación del paquete descargado\n"
+                "Este paquete contiene el código fuente. En una computadora con Flutter y Python, "
+                "prepara las plataformas y sus permisos antes de compilar:\n\n"
+                f"```bash\npython prepare_platforms.py --org {self.package_name} --name {self.app_name}\n"
+                "flutter pub get\nflutter test\nflutter build apk --debug\n```\n"
+            )
         written_paths: List[str] = []
 
         for rel_path, content in generated_files.items():
@@ -364,10 +312,7 @@ Por defecto, la app está configurada para conectar a:
 
 ## Ejecución
 ```bash
-# 1. Crear las carpetas de plataforma nativa (Web, Windows, Android):
-flutter create .
-
-# 2. Instalar dependencias
+# 1. Instalar dependencias (si faltan las carpetas de plataforma, consulta la preparación al final):
 flutter pub get
 
 # 3. Ejecutar en Chrome (Web), emulador o dispositivo

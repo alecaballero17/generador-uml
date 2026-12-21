@@ -17,9 +17,9 @@ Revisión del 21 de diciembre de 2026. Aplica a los fuentes propios del backend 
 
 ## Registro de ejecución
 
-- Python: 20 archivos de backend analizados con `ast.parse`, cero errores.
+- Python: 21 archivos de backend analizados con `ast.parse`, cero errores.
 - JavaScript: 14 archivos propios analizados con `node --check`, cero errores.
-- Regresión vigente: 143 pruebas Python y 25 suites JavaScript aprobadas.
+- Regresión vigente: 144 pruebas Python y 25 suites JavaScript aprobadas.
 - Aplicación Android informativa: `assembleDebug` exitoso e instalación física comprobada el 21 de diciembre.
 - Generación Spring Boot/Flutter: compilación histórica conservada y CRUD físico actualizado comprobado.
 

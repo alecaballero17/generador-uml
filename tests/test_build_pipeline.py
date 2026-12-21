@@ -1,5 +1,7 @@
 import json
+import io
 import threading
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -43,6 +45,24 @@ def test_saved_build_compares_original_diagram(monkeypatch, tmp_path):
     diagram['classes'][0]['attributes'][0]['name'] = 'modificado'
     assert client.post(endpoint, json=diagram).json()['matches'] is False
     assert client.post('/api/builds/not-a-job/compare', json=diagram).status_code == 404
+
+
+def test_public_generation_without_flutter_sdk(monkeypatch, tmp_path):
+    monkeypatch.setattr('app.main.OUTPUT_DIR', tmp_path)
+    monkeypatch.setattr('app.services.flutter_scaffold.shutil.which', lambda tool: None)
+    client = TestClient(app)
+    data = {'diagram': sales()}
+    result = client.post('/api/generate', json=data)
+    assert result.status_code == 200
+    assert any('Prepara las plataformas' in warning for warning in result.json()['warnings'])
+    result = client.post('/api/generate/download', json=data)
+    assert result.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(result.content)) as archive:
+        assert 'flutter_app/prepare_platforms.py' in archive.namelist()
+        assert 'flutter_app/lib/main.dart' in archive.namelist()
+        assert 'springboot/pom.xml' in archive.namelist()
+        assert 'postman_collection.json' in archive.namelist()
+        assert b'python prepare_platforms.py' in archive.read('flutter_app/README.md')
 
 
 def test_failure_releases_queue_and_keeps_evidence(tmp_path, monkeypatch):

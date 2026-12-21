@@ -66,6 +66,8 @@ Render sirve frontend y API en un servicio Docker, escuchando en `0.0.0.0:$PORT`
 
 **Render no compila APKs.** Mantener `UML_LOCAL_BUILD` desactivado en el servicio público. Publicar el editor tampoco publica cada backend Spring Boot generado.
 
+Si el servidor no tiene Flutter SDK, el ZIP generado incluye el código Flutter y un script `prepare_platforms.py`. El README del paquete indica cómo preparar las plataformas localmente antes de ejecutar o compilar la app.
+
 Se utiliza el plan gratuito elegido para la demostración. **El almacenamiento del servidor es temporal**: reinicios y despliegues pueden eliminar salas, historial y suscripciones. El borrador del navegador y JSON/Drive permiten recuperar el diagrama, pero no conservan su historial ni el mismo enlace compartido.
 
 Sin enlace, **Proyectos** permite crear un proyecto o retomar el guardado en ese navegador. Si un enlace pierde acceso, descargar el respaldo y elegir **Recuperar como proyecto compartido** crea una sala y un enlace nuevos. Chrome normal e incógnito tienen almacenamientos separados; pueden mostrar proyectos distintos con la misma versión de la aplicación.
@@ -120,7 +122,7 @@ Las pruebas locales no sustituyen la aceptación en Render. No se presentan prue
 
 ### Revisión del 21 de diciembre de 2026
 
-- 143 pruebas Python y 25 suites JavaScript aprobadas.
+- 144 pruebas Python y 25 suites JavaScript aprobadas.
 - CRUD de Vendedor comprobado en Android con la APK del simulacro y backend generado local. La validación comprueba que la APK corresponde al modelo guardado.
 - Seguimiento en vivo y notificación FCM en segundo plano, incluyendo apertura del proyecto desde el aviso, verificados en Render después de configurar Firebase.
 - Clasificador local: 90 ejemplos de entrenamiento y 30 de prueba reservada; 28 aciertos, dos abstenciones (93,33 % de exactitud en esa muestra). Entrenamiento reproducible con `node scripts/train-intent.cjs`.

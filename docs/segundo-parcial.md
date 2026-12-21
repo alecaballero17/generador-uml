@@ -9,11 +9,12 @@ Fecha de revisión: 21 de diciembre de 2026. Proyecto individual GeneradorUML. L
 | Editor web local y público | `/api/health` responde HTTP 200 en ambos. El editor local abrió un proyecto y el chat. |
 | Modelo del simulacro | Cinco clases, quince atributos y tres asociaciones. Validación sin errores ni advertencias. |
 | Generación | La APK compilada el 10 de noviembre coincide con el JSON del simulacro. El comparador local detectó una modificación del modelo. |
+| Exportación sin SDK Flutter | Se corrigió el error 500 detectado en Render al generar código. La prueba automatizada sin SDK entrega Spring Boot, Flutter, Postman y el preparador de plataformas. Se verificó que este preparador conserva las fuentes y configura los permisos Android al ejecutarlo en la computadora. |
 | CRUD generado | Backend Spring Boot con perfil de demostración H2. Se crearon las cinco entidades, se verificó la referencia y el atributo `observaciones` de Venta, y se eliminaron los registros de prueba. En Android se creó, consultó, editó y eliminó Vendedor. |
 | APK de seguimiento | Compilación e instalación físicas. Seguimiento USB y Render, recepción de revisión y notificación FCM en segundo plano, y apertura desde el aviso en Render después de configurar el secreto de Firebase. |
 | IA en línea | La misma solicitud de agregar `referencia: String` a Venta produjo una propuesta de cambio tanto desde localhost como en Render. |
 | IA local entrenada | Clasificador de intención en el chat del equipo, evaluación reproducible en el apartado 3. |
-| Regresión | 143 casos Python y 25 suites JavaScript aprobados. Advertencias de deprecación de dependencias Python registradas. |
+| Regresión | 144 casos Python y 25 suites JavaScript aprobados. Advertencias de deprecación de dependencias Python registradas. |
 
 El intercambio XMI con Enterprise Architect, CRUD con PostgreSQL y restauración Drive tienen evidencia de noviembre. Deben poder repetirse durante la demostración. La aplicación CRUD de negocio se ejecuta con su backend local en 8087. Render publica el editor y las funciones que admite el entorno público. La compilación Android utiliza las herramientas instaladas localmente.
 
@@ -58,7 +59,7 @@ Reproducción: ejecutar `node scripts/train-intent.cjs` desde la raíz. El entre
 
 ## 4. Estándar de codificación y revisión
 
-El estándar aplicable al código propio se establece en el anexo `docs/estandar-codificacion.md`. Se distingue el código del generador, las bibliotecas de terceros y las aplicaciones que produce. El control de sintaxis ejecutado sobre 20 archivos Python de backend y 14 archivos JavaScript de frontend no registró errores. Gradle compiló la aplicación informativa y se instaló físicamente. Las 143 pruebas Python y 25 suites JavaScript aportan verificación de comportamiento.
+El estándar aplicable al código propio se establece en el anexo `docs/estandar-codificacion.md`. Se distingue el código del generador, las bibliotecas de terceros y las aplicaciones que produce. El control de sintaxis ejecutado sobre 21 archivos Python de backend y 14 archivos JavaScript de frontend no registró errores. Gradle compiló la aplicación informativa y se instaló físicamente. Las 144 pruebas Python y 25 suites JavaScript aportan verificación de comportamiento.
 
 La conformidad de sintaxis es del 100 % para los archivos inspeccionados. La conformidad integral de nombres, legibilidad, arquitectura y seguridad requiere revisión adicional de cada módulo. No se atribuye un porcentaje global de estilo a partir de una prueba sintáctica.
 

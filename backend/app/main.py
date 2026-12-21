@@ -277,9 +277,11 @@ async def generate_code(request: GenerationRequest):
                 app_name=diagram.name,
                 package_name=request.basePackage,
             )
-            flutter_files = flutter_gen.generate_to_disk(str(flutter_dir))
+            flutter_files = flutter_gen.generate_to_disk(str(flutter_dir), require_platforms=False)
             results["flutterDir"] = str(flutter_dir)
             results["files"].extend(flutter_files)
+            if (flutter_dir / 'prepare_platforms.py').exists():
+                results["warnings"].append('Código Flutter generado. Prepara las plataformas y compila en tu computadora siguiendo el README del paquete.')
         except Exception as e:
             results["errors"].append(f"Error generando Flutter: {str(e)}")
 
@@ -329,7 +331,7 @@ async def generate_and_download(request: GenerationRequest):
                 app_name=diagram.name,
                 package_name=request.basePackage,
             )
-            flutter_gen.generate_to_disk(flutter_dir)
+            flutter_gen.generate_to_disk(flutter_dir, require_platforms=False)
 
         # Generate Postman
         if request.generatePostman:
