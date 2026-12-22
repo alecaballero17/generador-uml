@@ -261,6 +261,26 @@ async def team_conversation(room: str, request: Request):
         raise HTTPException(400, 'Indica tu nombre (hasta 60 caracteres)')
     actor = actor.strip()
     check_rate_limit('team_' + room, max_requests=12)
+    local = data.get('localProposal')
+    if local is not None:
+        allowed = {'createClass', 'addAttributes', 'removeAttribute', 'deleteClass', 'addRelationship',
+                   'deleteRelationship', 'addOperation', 'deleteOperation', 'renameClass'}
+        if not isinstance(local, dict) or not isinstance(local.get('action'), dict):
+            raise HTTPException(400, 'Propuesta local inválida')
+        action = local['action']
+        if not isinstance(action.get('action'), str) or action['action'] not in allowed or len(json.dumps(action)) > 12000:
+            raise HTTPException(400, 'Acción local inválida')
+        snapshot = store.snapshot(room)
+        if local.get('revision') != snapshot['revision']:
+            raise HTTPException(409, 'El diagrama cambió. Solicita una nueva propuesta local.')
+        entry = store.event(room, actor, 'message', {'text': message.strip()})
+        reply = store.event(room, 'IA local del equipo', 'answer', {
+            'text': f'Propuesta local preparada para {actor}. Revisa y aplica los cambios si son correctos.',
+            'requestedBy': actor, 'revision': snapshot['revision'], 'consultationOnly': False,
+            'actions': [action], 'mode': 'local'})
+        await broadcast(room, {'type': 'team_event', 'event': entry})
+        await broadcast(room, {'type': 'team_event', 'event': reply})
+        return {'event': reply}
     if data.get('askAI') is not True:
         kind = 'decision' if data.get('decision') is True else 'message'
         entry = store.event(room, actor, kind, {'text':message.strip()})

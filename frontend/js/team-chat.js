@@ -98,7 +98,7 @@
         } catch (error) { byId('teamStatus').textContent = error.message; }
         finally { loading = false; }
     }
-    async function send(askAI, proposeChanges = false, decision = false) {
+    async function send(askAI, proposeChanges = false, decision = false, local = false) {
         const actor = byId('teamActor').value.trim(), message = byId('teamMessage').value.trim();
         if (!actor) {
             const field = byId('teamActor');
@@ -114,11 +114,29 @@
             field.focus(); field.reportValidity();
             return;
         }
+        let localProposal;
+        if (local) {
+            try {
+                if (!collaborationState.ready || collaborationState.inflight || !sameDiagram(state.model.toJSON(), collaborationState.base))
+                    throw new Error('Espera a que el diagrama esté sincronizado.');
+                const action = UMLCommands.parse(message);
+                if (action.action === 'addOperation') {
+                    const operation = action.operation;
+                    Object.assign(action, {operationName: operation.name, parameters: operation.parameters, returnType: operation.returnType, visibility: operation.visibility});
+                    delete action.operation;
+                }
+                ConversationalAssistant.previewActions([action]);
+                localProposal = {revision: collaborationState.revision, action};
+            } catch (error) {
+                byId('teamStatus').textContent = error.message;
+                return;
+            }
+        }
         localStorage.setItem('uml-team-name', actor);
-        byId('teamDecision').disabled = byId('teamPropose').disabled = byId('teamSend').disabled = byId('teamAsk').disabled = true;
+        byId('teamLocal').disabled = byId('teamDecision').disabled = byId('teamPropose').disabled = byId('teamSend').disabled = byId('teamAsk').disabled = true;
         byId('teamStatus').textContent = askAI ? 'Esperando respuesta compartida de la IA…' : 'Enviando…';
         const started = Date.now();
-        const activeButton = byId(askAI ? (proposeChanges ? 'teamPropose' : 'teamAsk') : (decision ? 'teamDecision' : 'teamSend'));
+        const activeButton = byId(local ? 'teamLocal' : askAI ? (proposeChanges ? 'teamPropose' : 'teamAsk') : (decision ? 'teamDecision' : 'teamSend'));
         const originalLabel = activeButton.textContent;
         activeButton.textContent = 'Enviando…';
         const progress = setInterval(() => {
@@ -127,7 +145,7 @@
         try {
             const response = await umlApiFetch(`/api/collaboration/${encodeURIComponent(state.projectId)}/conversation`, {
                 method:'POST', headers:{'Content-Type':'application/json',Authorization:`Bearer ${collaborationState.token}`},
-                body:JSON.stringify({actor,message,askAI,proposeChanges,decision})});
+                body:JSON.stringify({actor,message,askAI,proposeChanges,decision,localProposal})});
             const data = await response.json();
             if (!response.ok) throw new Error(data.detail || 'No se pudo enviar');
             if (byId('teamMessage').value.trim() === message) {
@@ -137,13 +155,14 @@
             byId('teamStatus').textContent = 'Guardado en el historial del equipo.';
             await load();
         } catch(error) { byId('teamStatus').textContent = error.message; }
-        finally { clearInterval(progress); activeButton.textContent = originalLabel; byId('teamDecision').disabled = byId('teamPropose').disabled = byId('teamSend').disabled = byId('teamAsk').disabled = false; }
+        finally { clearInterval(progress); activeButton.textContent = originalLabel; byId('teamLocal').disabled = byId('teamDecision').disabled = byId('teamPropose').disabled = byId('teamSend').disabled = byId('teamAsk').disabled = false; }
     }
     byId('openTeamChat').onclick = () => { byId('teamChatDialog').showModal(); load(); };
     byId('teamClose').onclick = () => byId('teamChatDialog').close();
     byId('teamSend').onclick = () => send(false);
     byId('teamAsk').onclick = () => send(true);
     byId('teamPropose').onclick = () => send(true, true);
+    byId('teamLocal').onclick = () => send(true, true, false, true);
     byId('teamDecision').onclick = () => send(false, false, true);
     function updateIntentSuggestion() {
         const suggestion = byId('teamIntentSuggestion');

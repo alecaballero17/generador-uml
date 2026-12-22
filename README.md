@@ -14,6 +14,7 @@ El primer ciclo académico establece el editor y la transformación del modelo. 
 - Colaboración por WebSockets, permisos, revisiones, resolución de conflictos, conversación y acuerdos del equipo.
 - Asistencia por texto/voz e IA; las propuestas del equipo requieren aplicación explícita. Gemini necesita conexión y configuración.
 - Clasificador de intención local en Equipo e IA, entrenado con mensajes etiquetados para sugerir consulta, propuesta de cambio o mensaje al equipo.
+- Propuestas UML con el intérprete local en el chat compartido, sin consultar Gemini. Cada participante puede solicitar una propuesta sobre la revisión sincronizada y aplicarla explícitamente.
 - Intercambio JSON, XMI 2.1 y MDJ; exportación SVG, PNG, PlantUML y Mermaid, dentro del alcance de cada formato.
 - Generación de backend REST Spring Boot/JPA, cliente Flutter y colección Postman.
 - **Compilación local de APK**, con seis etapas, errores visibles y descargas reales.

@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam dpi 220
+skinparam ArrowColor #333333
+skinparam linetype polyline
+skinparam nodeBackgroundColor #F7F7F7
+skinparam artifactBackgroundColor #FFFDEB
+skinparam artifactBorderColor #333333
+top to bottom direction
+
+node "Computadora de defensa" as PC <<device>> {
+  artifact "Editor web\n(navegador)" as WEB
+  artifact "FastAPI local :8765\nSQLite y compilador APK" as LOCAL
+  artifact "Spring Boot :8087\nCRUD y H2 de demostración" as CRUD
+}
+node "Render" as RENDER <<executionEnvironment>> {
+  artifact "FastAPI Docker\neditor y SQLite temporal" as PUBLIC
+}
+node "Android físico" as PHONE <<device>> {
+  artifact "Graficador UML\nseguimiento" as MONITOR
+  artifact "APK Flutter\nCRUD del dominio" as APK
+}
+package "Servicios externos" {
+  node "Gemini" as GEMINI
+  node "Firebase Cloud\nMessaging" as FCM
+  node "Google Drive" as DRIVE
+}
+
+PC -right- PHONE : USB / ADB reverse
+PC -down- RENDER : HTTPS / WSS
+PHONE -down- RENDER : HTTPS / WSS
+RENDER -down- GEMINI : consulta IA
+RENDER -down- FCM : envío de avisos
+PHONE -- FCM : push
+PC -- DRIVE : respaldo JSON
+@enduml

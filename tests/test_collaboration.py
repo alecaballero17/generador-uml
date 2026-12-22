@@ -73,7 +73,38 @@ def test_shared_websockets_permissions_merge_and_conflict(tmp_path,monkeypatch):
             assert receive_type(readonly,'error')['message']=='Enlace de solo lectura'
         assert store.snapshot(room)['revision']==2
 
-def test_reconnect_merges_offline_changes_and_isolates_rooms(tmp_path, monkeypatch):
+def test_two_local_assistant_proposals_share_history(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    store = collab.Store(tmp_path / 'local_assistant.sqlite')
+    monkeypatch.setattr(collab, 'store', store)
+    monkeypatch.setattr(collab, 'connections', {})
+    monkeypatch.setattr(collab, '_rate_limits', {})
+    app = FastAPI()
+    app.include_router(collab.router)
+    with TestClient(app) as client:
+        project = client.post('/api/collaboration/projects', json={'diagram': diagram()}).json()
+        room = project['projectId']
+        path = f'/api/collaboration/{room}'
+        admin = {'Authorization': 'Bearer ' + project['token']}
+        editor = client.post(path + '/invite', headers=admin, json={'role': 'editor'}).json()['token']
+        def propose(actor, token, name):
+            return client.post(path + '/conversation', headers={'Authorization': 'Bearer ' + token}, json={
+                'actor': actor, 'message': 'Crea una clase ' + name, 'askAI': True,
+                'localProposal': {'revision': 0, 'action': {'action': 'createClass', 'name': name, 'attributes': []}}})
+        with ThreadPoolExecutor(2) as pool:
+            first = pool.submit(propose, 'Ana', project['token'], 'Venta')
+            second = pool.submit(propose, 'Luis', editor, 'Producto')
+            replies = [first.result(), second.result()]
+        assert all(r.status_code == 200 for r in replies)
+        events = client.get(path + '/conversation', headers=admin).json()['events']
+        answers = [e for e in events if e['kind'] == 'answer']
+        assert {e['content']['requestedBy'] for e in answers} == {'Ana', 'Luis'}
+        assert all(e['content']['mode'] == 'local' for e in answers)
+        assert store.snapshot(room)['revision'] == 0
+        assert len(store.snapshot(room)['diagram']['classes']) == 1
+
+
+def test_reconnect_merges_offline_changes_and_isolates_rooms(tmp_path,monkeypatch):
     store=collab.Store(tmp_path/'reconnect.sqlite')
     monkeypatch.setattr(collab,'store',store)
     monkeypatch.setattr(collab,'connections',{})

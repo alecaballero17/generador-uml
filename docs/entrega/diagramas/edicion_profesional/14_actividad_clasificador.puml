@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam dpi 220
+skinparam activityBackgroundColor #FFFDEB
+skinparam activityBorderColor #333333
+skinparam ArrowColor #333333
+
+start
+partition "Entrenamiento y evaluación (Node.js)" {
+  :Etiquetar 120 mensajes sintéticos;
+  :Separar 90 de entrenamiento y 30 de prueba;
+  :Normalizar y tokenizar;
+  :Calcular probabilidades Naive Bayes\ncon suavizado de Laplace;
+  :Guardar modelo de intención;
+  :Evaluar exclusivamente los 30 mensajes reservados;
+  :Registrar 28 aciertos y 2 abstenciones;
+}
+partition "Uso en el editor web (JavaScript)" {
+  :Escribir mensaje en Equipo e IA;
+  :Normalizar y puntuar intenciones;
+  if (¿Dos palabras conocidas y confianza ≥ 0,65?) then (sí)
+    :Mostrar sugerencia de acción;
+  else (no)
+    :Omitir sugerencia;
+  endif
+  :El usuario selecciona la acción;
+}
+stop
+@enduml

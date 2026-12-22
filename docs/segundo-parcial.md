@@ -1,6 +1,34 @@
-# Verificación de los cinco puntos del segundo parcial
+# Verificación de los criterios de ambos parciales
 
-Fecha de revisión: 21 de diciembre de 2026. Proyecto individual GeneradorUML. La fuente de los cinco criterios es la fotografía del cuestionario aportada por el estudiante. El trabajo previo conserva su contexto y sus fechas.
+Proyecto individual GeneradorUML. La fotografía corregida del cuestionario del segundo parcial establece los criterios de aceptación vigentes. El registro anterior de calidad, dataset, estándar de codificación y prácticas de gestión aporta evidencia complementaria. Para el primer parcial se utiliza la reconstrucción de requisitos conservada en el expediente PUDS, pendiente de confirmar contra la hoja original.
+
+## Matriz de los diez criterios
+
+| Parcial y criterio | Evidencia disponible | Estado de aceptación |
+|---|---|---|
+| 1.1 Producto completo | Editor, generación, intercambio, backend y Android comprobados | Funciones principales operativas; aceptación integral por demostrar. |
+| 1.2 Modelado manual, IA y fotos | Editor, propuestas, OCR y revisión del resultado | Implementado; precisión manuscrita depende de la imagen. |
+| 1.3 Intercambio con Architect | XMI ida y vuelta, clase de asociación y multiplicidades | Probado en Enterprise Architect y API. |
+| 1.4 Backend CRUD y Postman | Spring Boot, PostgreSQL, colección Newman y Android físico | Probado en el dominio de ventas. |
+| 1.5 Documentación según Proceso Unificado y objetivo APK | Expediente PUDS, informe, generación Flutter y APK instalada | Evidencias disponibles; confirmar formulación literal del primer parcial. |
+| 2.1 Producto completamente terminado | Pruebas automatizadas, generación, colaboración, Android y despliegue | Verificado dentro del alcance implementado. |
+| 2.2 Notación de clases UML 2.5 o superior al 100 % | Clases, interfaces, atributos, operaciones, asociaciones, agregación, composición, generalización, realización, dependencia y clase de asociación | Subconjunto UML 2.5.1; no se acredita cobertura del estándar completo. |
+| 2.3 IA local como desarrollador colaborativo simultáneo | Intérprete de comandos en el navegador, botón de propuesta local, historial compartido y prueba de dos solicitudes simultáneas | Propuestas locales de un conjunto de comandos admitidos; los cambios se aplican con autorización y revisión vigente. |
+| 2.4 Documentación PUDS y UML 2.5+ | Fases, requisitos, casos de uso, diseño, implementación y pruebas; fuentes de diagramas editables | Expediente actualizado. Publicación en plataforma académica requiere acción del estudiante. |
+| 2.5 Fotografía, edición mediante IA e intercambio hacia Architect | OCR y Gemini, revisión del borrador, propuestas de edición, exportación e importación XMI | Flujo probado previamente; repetir en la defensa. |
+
+## Proceso Unificado de Desarrollo de Software (PUDS)
+
+La organización principal del informe sigue el Proceso Unificado de Desarrollo de Software. Las fases son Inicio, Elaboración, Construcción y Transición. Se distinguen de los dos ciclos académicos y se identifican los incrementos verificables sin atribuir fechas o actividades históricas no registradas.
+
+| Fase | Disciplina y artefactos verificables | Evidencia de salida |
+|---|---|---|
+| Inicio | Visión, alcance, actores, requisitos, riesgos y casos de uso | Definición del producto y matriz de criterios. |
+| Elaboración | Modelo de dominio, metamodelo UML, arquitectura, componentes, secuencias y contratos | Diagramas editables, arquitectura y validación. |
+| Construcción | Implementación iterativa del editor, colaboración, IA, OCR, adaptadores y generadores | Código fuente, pruebas automatizadas e incrementos Git. |
+| Transición | Despliegue, manual, generación e instalación de APK, pruebas físicas y recuperación | Render, APK de negocio, APK de seguimiento, informe y códigos QR. |
+
+La IA local colaborativa se ejecuta en el navegador mediante el intérprete de comandos UML y comparte las propuestas en el historial del proyecto. Dos participantes pueden generar propuestas simultáneamente sobre la misma revisión. La aplicación comprueba la revisión y exige confirmación explícita antes de modificar el modelo. Si una propuesta queda desactualizada tras aplicar otra, se solicita nuevamente. Gemini sigue disponible como asistente en línea de lenguaje natural. El clasificador de intención entrenado orienta la selección de la acción; no equivale a un modelo conversacional generativo local.
 
 ## 1. Calidad del producto y aceptación
 
@@ -20,7 +48,7 @@ El intercambio XMI con Enterprise Architect, CRUD con PostgreSQL y restauración
 
 ## 2. Factores de calidad y actividades
 
-Se utiliza el modelo de once factores de McCall como marco operativo, dado que la pregunta no especifica un nombre de modelo. La correspondencia debe confirmarse con el material del docente.
+Se conserva el modelo de once factores de McCall como evidencia complementaria de calidad del producto. El cuestionario corregido no exige un modelo de factores específico.
 
 | Factor | Actividad explícita y evidencia | Alcance pendiente |
 |---|---|---|
@@ -63,11 +91,11 @@ El estándar aplicable al código propio se establece en el anexo `docs/estandar
 
 La conformidad de sintaxis es del 100 % para los archivos inspeccionados. La conformidad integral de nombres, legibilidad, arquitectura y seguridad requiere revisión adicional de cada módulo. No se atribuye un porcentaje global de estilo a partir de una prueba sintáctica.
 
-## 5. SCRUM y UML 2.5.1
+## Evidencia complementaria de gestión y UML 2.5.1
 
 El informe histórico utiliza las fases del Proceso Unificado. El historial Git documenta entregas incrementales, pero no contiene evidencia suficiente de todas las responsabilidades y eventos de Scrum durante el semestre. Para el cierre individual se registra un ciclo de trabajo verificable con prácticas de Scrum a partir del 21 de diciembre. No se reconstruyen retrospectivamente ceremonias ficticias.
 
-**Objetivo del producto:** permitir al modelador crear, validar, intercambiar y transformar diagramas de clases en un CRUD ejecutable. **Objetivo de la iteración de cierre:** corregir los riesgos técnicos y producir evidencias de los cinco criterios de la mesa.
+**Objetivo del producto:** permitir al modelador crear, validar, intercambiar y transformar diagramas de clases en un CRUD ejecutable. **Objetivo de la iteración de cierre:** corregir los riesgos técnicos y producir evidencias de los criterios de ambos parciales.
 
 | Elemento del Product Backlog | Criterio de aceptación | Resultado en esta revisión |
 |---|---|---|

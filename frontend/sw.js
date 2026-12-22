@@ -1,4 +1,4 @@
-const SHELL='uml-shell-v24';
+const SHELL='uml-shell-v25';
 const FILES=[
     '/',
     '/index.html',

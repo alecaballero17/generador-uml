@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #FFFDEB
+skinparam classBorderColor #333333
+skinparam ArrowColor #333333
+hide circle
+hide empty members
+top to bottom direction
+
+class Vendedor {
+  -id: Long
+  -nombre: String
+  -comision: Double
+}
+class Cliente {
+  -id: Long
+  -nombre: String
+  -email: String
+}
+class Venta {
+  -id: Long
+  -fecha: LocalDate
+  -observaciones: String
+}
+class Producto {
+  -id: Long
+  -nombre: String
+  -precio: Double
+  -stock: Integer
+}
+class Detalle {
+  -cantidad: Integer
+  -precioUnitario: Double
+}
+
+Vendedor "1" -- "*" Venta
+Cliente "1" -- "*" Venta
+Venta "*" -- "1..*" Producto
+(Venta, Producto) .. Detalle
+@enduml
