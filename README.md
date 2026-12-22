@@ -4,6 +4,19 @@ Herramienta CASE para editar diagramas de clases, colaborar, intercambiar modelo
 
 **Web pública:** [generador-uml.onrender.com](https://generador-uml.onrender.com) · **Revisión:** 10 de noviembre de 2026.
 
+## Acceso rápido para la defensa
+
+Escanea un código QR con tu celular o pulsa el enlace de descarga correspondiente.
+
+| Aplicación web | GeneradorUML Android | APK CRUD de ventas |
+| :---: | :---: | :---: |
+| [<img src="docs/entrega/diagramas/edicion_profesional/qr_web_publica.png" alt="QR de la aplicación web" width="160">](https://generador-uml.onrender.com/) | [<img src="docs/entrega/diagramas/edicion_profesional/qr_android.png" alt="QR de descarga de GeneradorUML Android" width="160">](https://github.com/alecaballero17/generador-uml/releases/download/mesa-2026-12-22/GeneradorUML-Android.apk) | [<img src="docs/entrega/diagramas/edicion_profesional/qr_apk_crud.png" alt="QR de descarga del CRUD de ventas" width="160">](https://github.com/alecaballero17/generador-uml/releases/download/mesa-2026-12-22/Ventas-CRUD-Demostracion.apk) |
+| [Abrir web](https://generador-uml.onrender.com/) | [Descargar APK](https://github.com/alecaballero17/generador-uml/releases/download/mesa-2026-12-22/GeneradorUML-Android.apk) | [Descargar APK de demostración](https://github.com/alecaballero17/generador-uml/releases/download/mesa-2026-12-22/Ventas-CRUD-Demostracion.apk) |
+
+La aplicación GeneradorUML Android permite seguir proyectos compartidos a través de Render. La APK CRUD de ventas es un ejemplo generado a partir del diagrama de cinco clases y diecisiete atributos, y requiere su backend Spring Boot en ejecución para gestionar registros.
+
+[Publicación de las dos aplicaciones Android y notas de instalación](https://github.com/alecaballero17/generador-uml/releases/tag/mesa-2026-12-22).
+
 El primer ciclo académico establece el editor y la transformación del modelo. El segundo amplía la generación de APK, seguimiento móvil, interoperabilidad y recuperación. Son ciclos incrementales del Proceso Unificado; no sustituyen sus fases de Inicio, Elaboración, Construcción y Transición.
 
 ## Capacidades
