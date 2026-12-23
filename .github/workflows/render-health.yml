@@ -1,0 +1,20 @@
+name: Comprobar disponibilidad de GeneradorUML
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Comprobar el servidor público
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --connect-timeout 15 --max-time 90 \
+            --retry 2 --retry-delay 5 --retry-max-time 150 \
+            https://generador-uml.onrender.com/api/health | jq -e '.status == "ok"'
